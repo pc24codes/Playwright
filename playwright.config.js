@@ -24,8 +24,8 @@ export default defineConfig({
 
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 2 : undefined,
-
-  globalTimeout: 10000,
+  timeout: 30000,
+  globalTimeout: 600000,
 
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
@@ -35,9 +35,6 @@ export default defineConfig({
     // baseURL: 'http://localhost:3000',
     screenshot: 'on',
     video: 'on',
-    launchOptions: {
-      slowMo: 5000
-    },
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
   },
