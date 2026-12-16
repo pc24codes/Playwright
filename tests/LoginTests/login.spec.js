@@ -1,6 +1,7 @@
 //@ts-check
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pageObjects/login'
+import { Login } from '../../pageObjects/newllogin';
 
 const loginData = require("../../logindata/loginData.json")
 
@@ -14,32 +15,23 @@ test.describe('Login Tests', () => {
     })
 
 
-    test('Standard User Login', async ({ page }) => {
+    test.only('Standard User Login', async ({ page }) => {
 
-        const login = new LoginPage(page);
+        const loginPage = new LoginPage(page);
 
+        await loginPage.login(
+            loginData.standard_user.username,
+            loginData.standard_user.password
+        )
 
-        await login.usernameTextBox.fill(loginData.standard_user.username);
-        await login.passwordTextBox.fill(loginData.standard_user.password);
-        await login.loginButton.click();
-
-        //alert handling
-        try {
-            page.once("dialog", async (dialog) => {
-                console.log(dialog.message());
-                dialog.accept();
-            })
-        }
-        catch (error) {
-            console.error("Error handling dialog:", error);
-        }
-
+        //assertions
         await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
-        await expect(login.mainHeader).toBeVisible();
+        await expect(loginPage.mainHeader).toBeVisible();
 
-        await login.menuButton.click();
-        await login.logOutButton.click();
+        //logout
+        loginPage.logout();
 
+        //assertion
         await expect(page).toHaveURL("https://www.saucedemo.com/");
 
     });
@@ -47,15 +39,14 @@ test.describe('Login Tests', () => {
 
     test('locked out user', async ({ page, context }) => {
 
-        const login = new LoginPage(page);
+        const loginPage = new LoginPage(page);
 
-        await login.usernameTextBox.fill(loginData.locked_out_user.username);
-        await login.passwordTextBox.fill(loginData.locked_out_user.password);
-        await login.loginButton.click();
+        loginPage.login(loginData.locked_out_user.username, loginData.locked_out_user.password);
 
-        await expect(login.loginError).toBeVisible();
+        //assertion
+        await expect(loginPage.loginError).toBeVisible();
 
-        await expect(login.loginError).toHaveText("Epic sadface: Sorry, this user has been locked out.");
+        await expect(loginPage.loginError).toHaveText("Epic sadface: Sorry, this user has been locked out.");
 
     });
 

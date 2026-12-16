@@ -3,6 +3,7 @@ exports.LoginPage = class LoginPage {
     constructor(page) {
         this.page = page;
 
+        //locators
         this.usernameTextBox = page.locator('[data-test="username"]');
 
         this.passwordTextBox = page.locator('[data-test="password"]');
@@ -15,7 +16,19 @@ exports.LoginPage = class LoginPage {
 
         this.logOutButton = page.locator('[data-test="logout-sidebar-link"]');
 
-        this.loginError = page.locator('	[data-test="error"]');
+        this.loginError = page.locator('[data-test="error"]');
+    }
+
+
+    async login(username, password) {
+        await this.usernameTextBox.fill(username);
+        await this.passwordTextBox.fill(password)
+        await this.loginButton.click();
+    }
+
+    async logout() {
+        await this.menuButton.click();
+        await this.logOutButton.click();
     }
 
 }
