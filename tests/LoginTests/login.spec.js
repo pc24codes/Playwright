@@ -14,15 +14,15 @@ test.describe('Login Tests', () => {
 
     })
 
-
-    test.only('Standard User Login', async ({ page }) => {
+    test('Standard User Login', async ({ page }) => {
 
         const loginPage = new LoginPage(page);
 
-        await loginPage.login(
-            loginData.standard_user.username,
-            loginData.standard_user.password
-        )
+        await loginPage
+            .login(
+                loginData.standard_user.username,
+                loginData.standard_user.password
+            )
 
         //assertions
         await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
@@ -37,7 +37,7 @@ test.describe('Login Tests', () => {
     });
 
 
-    test('locked out user', async ({ page, context }) => {
+    test('locked out user', async ({ page }) => {
 
         const loginPage = new LoginPage(page);
 
