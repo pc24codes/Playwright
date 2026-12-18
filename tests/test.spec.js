@@ -1,5 +1,4 @@
-import { test, expect } from '@playwright/test'
-import { Login } from '../pageObjects/newllogin';
+import { test, expect } from '@playwright/test';
 
 import loginData from '../logindata/loginData.json'
 
