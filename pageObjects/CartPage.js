@@ -29,9 +29,9 @@ exports.CartPage = class CartPage {
 
         await expect(item).toContainText(productName);
 
-        await expect(item.locator("xpath=.//div[@class='inventory_item_price']")).toHaveText(price);
+        await expect(item.locator(".inventory_item_price")).toHaveText(price);
 
-        await expect(item.locator("xpath=.//div[@class='cart_quantity']")).toHaveText(quantity);
+        await expect(item.locator(".cart_quantity")).toHaveText(quantity);
     }
 
     async removeProduct(productName) {
