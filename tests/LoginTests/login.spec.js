@@ -1,7 +1,6 @@
 //@ts-check
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pageObjects/login'
-import { Login } from '../../pageObjects/newllogin';
+import { LoginPage } from '../../pageObjects/login';
 
 const loginData = require("../../logindata/loginData.json")
 

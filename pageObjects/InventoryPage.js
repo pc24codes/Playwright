@@ -1,3 +1,5 @@
+import { expect } from '@playwright/test';
+
 exports.InventoryPage = class InventoryPage {
 
     constructor(page) {
@@ -35,11 +37,18 @@ exports.InventoryPage = class InventoryPage {
 
         await card.getByRole('button', { name: 'Add to cart' }).click();
 
+
     }
 
     async checkCartCount() {
         // Read the quantity displayed on the cart badge.
         return await this.cartBtn.innerText();
 
+    }
+
+    async checkRemoveBtn(productName) {
+        let card = this.productCards.filter({ hasText: productName });
+
+        await expect(card.getByRole('button', { name: 'Remove' })).toBeEnabled();
     }
 }
