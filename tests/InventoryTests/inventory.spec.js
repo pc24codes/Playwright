@@ -84,7 +84,7 @@ test.describe('Inventory Tests', () => {
 
         await expect(cart.cartHeader).toHaveText("Your Cart");
 
-        await cart.checkDescription("Sauce Labs Backpack")
+        await cart.checkDescription("Sauce Labs Backpack", "$29.99", "1");
 
         await cart.removeProduct("Sauce Labs Backpack");
 
