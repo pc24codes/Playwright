@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 
-exports.InventoryPage = class InventoryPage {
+export class InventoryPage {
 
     constructor(page) {
         this.page = page;
